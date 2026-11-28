@@ -12,6 +12,29 @@ MAPE 9.2%, R² 0.90 · 69% of homes priced within 10% of their actual sale price
 
 ---
 
+## Interactive demo
+
+`app.py` is a Streamlit app for pricing a home. Pick a ZIP code, living space, lot size,
+year built and sale month, and it returns:
+
+- an estimated sale price, with an 80% likely range from 10th/90th-percentile quantile models
+- price per square foot compared with the ZIP median
+- the home plotted against every 2024–2026 sale in that ZIP, with hover details
+- the most similar recent sales in the ZIP
+
+A second tab compares median prices by city for any home-size range you choose.
+
+```bash
+streamlit run app.py
+```
+
+The demo uses a compact gradient-boosting model, about 2 MB per model. On held-out
+sales it scores 9.3% MAPE, R² 0.91. `src/build_demo.py` rebuilds its assets in
+`demo/`: the models plus an anonymized sales table with no parcel numbers or
+addresses. In testing, the 80% range contained the actual sale price 77% of the time.
+
+---
+
 ## Pipeline
 
 ```
@@ -194,6 +217,8 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python run_pipeline.py            # fetch → ingest → clean → EDA → model
+python src/build_demo.py          # rebuild the demo's model + data (optional)
+streamlit run app.py              # launch the demo
 ```
 
 You can also run the steps one at a time:
@@ -210,6 +235,7 @@ You can also run the steps one at a time:
 
 ```
 maricopa-housing/
+├── app.py                # Streamlit price-estimator demo
 ├── run_pipeline.py
 ├── requirements.txt
 ├── src/
@@ -217,7 +243,9 @@ maricopa-housing/
 │   ├── ingest.py         # step 1: raw CSV → SQLite raw_parcels
 │   ├── clean.py          # step 2: typing, SQL anomaly filters, relational tables
 │   ├── eda.py            # step 3: SQL-driven charts + summary
-│   └── model.py          # step 4: scikit-learn pipelines, evaluation, saved model
+│   ├── model.py          # step 4: scikit-learn pipelines, evaluation, saved model
+│   └── build_demo.py     # compact models + lookup tables for the demo
+├── demo/                 # demo assets (~7 MB, committed so the app can deploy)
 ├── data/                 # raw CSVs + maricopa_housing.db (generated)
 ├── models/               # trained model (generated)
 └── reports/
