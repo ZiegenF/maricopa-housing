@@ -1,0 +1,111 @@
+{
+  "n_rows": 135079,
+  "features": [
+    "living_space",
+    "land_size",
+    "home_age",
+    "latitude",
+    "longitude",
+    "sale_t",
+    "city",
+    "book",
+    "zip"
+  ],
+  "random_split": {
+    "baseline_book_pps": {
+      "MAPE": 0.1572113952671885,
+      "MdAPE": 0.12265316005507554,
+      "within_10pct": 0.41882588095943146,
+      "MAE": 117748.94594092225,
+      "R2": 0.7449590870843228,
+      "R2_log": 0.8233795443315386,
+      "n_test": 27016
+    },
+    "reference_assessor_fcv": {
+      "MAPE": 0.19204672019581856,
+      "MdAPE": 0.19024812199207952,
+      "within_10pct": 0.12063221794492153,
+      "MAE": 135740.40546342908,
+      "R2": 0.8159774627442266,
+      "R2_log": 0.7559700914072944,
+      "n_test": 27016
+    },
+    "random_forest": {
+      "MAPE": 0.09215751232730937,
+      "MdAPE": 0.0587546546197307,
+      "within_10pct": 0.685630737340835,
+      "MAE": 70695.98444921631,
+      "R2": 0.8976031693276982,
+      "R2_log": 0.9242132615931048,
+      "n_test": 27016
+    },
+    "hist_gradient_boosting": {
+      "MAPE": 0.09330547583225218,
+      "MdAPE": 0.061589099271288514,
+      "within_10pct": 0.6806707136511697,
+      "MAE": 70722.73522692405,
+      "R2": 0.908789554793036,
+      "R2_log": 0.9250429209275992,
+      "n_test": 27016
+    }
+  },
+  "temporal": {
+    "random_forest": {
+      "MAPE": 0.10986830200260117,
+      "MdAPE": 0.07265221369703138,
+      "within_10pct": 0.6188150092349567,
+      "MAE": 84568.33781043252,
+      "R2": 0.8956298806092264,
+      "R2_log": 0.9139490177735901,
+      "n_test": 41148
+    },
+    "baseline_book_pps": {
+      "MAPE": 0.1716122382881988,
+      "MdAPE": 0.13151731646763365,
+      "within_10pct": 0.39355497229512976,
+      "MAE": 132485.15648617846,
+      "R2": 0.7432508303360295,
+      "R2_log": 0.8263841497128703,
+      "n_test": 41148
+    }
+  },
+  "best_model": "random_forest",
+  "permutation_importance_mape_pts": {
+    "sale_t": 0.21,
+    "city": 0.56,
+    "latitude": 1.32,
+    "home_age": 3.0,
+    "longitude": 3.5,
+    "land_size": 4.25,
+    "book": 4.76,
+    "zip": 5.53,
+    "living_space": 17.46
+  },
+  "mdape_by_city": {
+    "Tolleson": 0.0194,
+    "Waddell": 0.0262,
+    "Avondale": 0.0269,
+    "Laveen": 0.0343,
+    "El Mirage": 0.0345,
+    "Buckeye": 0.0349,
+    "Surprise": 0.0392,
+    "Goodyear": 0.0403,
+    "Queen Creek": 0.0428,
+    "Litchfield Park": 0.0468,
+    "Peoria": 0.0508,
+    "Glendale": 0.0564,
+    "Gilbert": 0.0574,
+    "Mesa": 0.0595,
+    "Chandler": 0.0621,
+    "Phoenix": 0.0744,
+    "Sun City West": 0.0815,
+    "Cave Creek": 0.0845,
+    "Tempe": 0.0939,
+    "Sun City": 0.0951,
+    "Sun Lakes": 0.096,
+    "Fountain Hills": 0.1049,
+    "Rio Verde": 0.113,
+    "Scottsdale": 0.1243,
+    "Paradise Valley": 0.1525
+  }
+}

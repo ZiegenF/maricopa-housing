@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.part
+data/maricopa_housing.db
+data/raw/
+models/
